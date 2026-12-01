@@ -93,8 +93,8 @@
 .xfdm-director{grid-template-rows:58px 154px 96px 133px minmax(0,1fr)}.xfdm-director-head span{display:inline-block}.xfdm-shot-section,.xfdm-generation-section,.xfdm-mode-section{min-width:0;display:grid;border-bottom:1px solid var(--xfdm-line-soft)}.xfdm-shot-section{grid-template-rows:35px 51px 68px}.xfdm-generation-section{grid-template-rows:39px 57px}.xfdm-mode-section{grid-template-rows:39px 94px}.xfdm-shot-section h3,.xfdm-generation-section h3,.xfdm-mode-section h3{align-self:end;margin:0;padding:0 16px 8px;font-size:15px}.xfdm-shot-tabs{padding:3px 16px 5px}.xfdm-shot-toolbar{padding:0 16px}.xfdm-select-all{width:60px;padding:0;margin-left:10px}.xfdm-shot-actions button:first-child,.xfdm-shot-actions button:nth-child(2){width:38px}.xfdm-shot-actions button:nth-child(3){width:80px}.xfdm-shot-actions button:nth-child(4){width:55px}.xfdm-shot-actions button:nth-child(5){width:72px}.xfdm-batch-main{display:flex;align-items:center;gap:7px;padding:0 14px;white-space:nowrap;overflow:hidden}.xfdm-batch-main>label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700}.xfdm-batch-main>button{height:40px;border:1px solid #1d3944;border-radius:5px;background:#0b1c24;font-size:13px;font-weight:700;cursor:pointer}.xfdm-batch-main [data-download-sheet]{width:90px}.xfdm-batch-main [data-upload-sheet]{width:90px}.xfdm-batch-main>.xfdm-check{width:106px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.xfdm-batch-main>.xfdm-seconds{width:73px}.xfdm-batch-main>.xfdm-seconds input{width:43px;height:34px;padding:0 7px;border:1px solid #21414c;border-radius:5px;background:#0d2029}.xfdm-batch-main>.xfdm-generate.small{width:96px;padding:0;font-size:13px}.xfdm-mode-tabs{height:94px;padding:8px 16px 18px}.xfdm-prompt-panel{grid-template-rows:45px minmax(0,1fr);padding-bottom:16px}.xfdm-prompt-panel>label{font-size:16px;padding-bottom:9px}
 @media(max-width:1450px){.xfdm-director-head{padding:0 14px}.xfdm-director-head>div{gap:8px}.xfdm-director-head strong{font-size:18px}.xfdm-director-head span{padding:6px 8px;font-size:12px}.xfdm-director-head p{font-size:12px}.xfdm-batch-main [data-download-sheet],.xfdm-batch-main [data-upload-sheet]{width:82px}.xfdm-batch-main>.xfdm-check{width:102px}.xfdm-batch-main>.xfdm-seconds{width:67px}.xfdm-batch-main>.xfdm-generate.small{width:90px}.xfdm-mode-tabs button{font-size:14px}}
 .xfdm-shot-tabs{align-items:flex-start;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#7c8d92 #142a33}.xfdm-shot-tabs::-webkit-scrollbar{height:6px}.xfdm-shot-tabs::-webkit-scrollbar-track{background:#142a33}.xfdm-shot-tabs::-webkit-scrollbar-thumb{border-radius:5px;background:#7c8d92}.xfdm-shot-tab{flex:0 0 104px;height:40px;min-width:104px;white-space:nowrap}.xfdm-shot-tab b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xfdm-assets{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:9px 7px;padding:10px 12px}.xfdm-reference-meta{grid-column:1/-1;height:23px;color:#a9c8c1;font-size:11px}.xfdm-reference-empty{grid-column:1/-1;min-height:210px;display:grid;place-items:center;align-content:center;gap:8px;border:1px dashed #19d7a0;border-radius:6px;background:rgba(17,69,52,.3);color:#70efb9;cursor:pointer}.xfdm-reference-empty b{font-size:15px}.xfdm-reference-empty span{color:#67cba6;font-size:11px}.xfdm-assets.dragover::after{content:"释放鼠标即可添加";position:absolute;inset:7px;z-index:10;display:grid;place-items:center;border:2px dashed #20f1b1;border-radius:7px;background:rgba(8,48,39,.92);color:#7ff3c3;font-size:16px;font-weight:700;pointer-events:none}.xfdm-assets .xfdm-asset{position:relative;height:126px;min-width:0;display:grid;grid-template-columns:1fr;grid-template-rows:82px minmax(0,1fr);gap:0;margin:0;padding:0;border:1px solid #173744;border-radius:6px;background:#091b23;overflow:hidden}.xfdm-assets .xfdm-asset:hover,.xfdm-assets .xfdm-asset.selected{background:#0c252e}.xfdm-assets .xfdm-asset.selected{border-color:#00d8e1}.xfdm-assets .xfdm-asset img,.xfdm-assets .xfdm-asset video,.xfdm-assets .xfdm-audio-art{width:100%;height:82px;border-radius:5px 5px 0 0}.xfdm-assets .xfdm-asset>div:not(.xfdm-audio-art){min-width:0;padding:3px 5px}.xfdm-assets .xfdm-asset b{margin:0;font-size:11px}.xfdm-assets .xfdm-asset small{margin-top:2px;font-size:9px}.xfdm-assets .xfdm-asset>button{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(2,15,20,.72);font-size:16px;line-height:18px}
-.xfdm-asset-note{position:absolute;left:3px;top:3px;z-index:3;max-width:72px;overflow:hidden;border:1px solid #00dce6;border-radius:4px;padding:2px 5px;background:#06434be8;color:#77fff4;font-size:9px;font-style:normal;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.xfdm-assets{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:9px 7px;padding:10px 12px}.xfdm-reference-meta{grid-column:1/-1;height:23px;color:#a9c8c1;font-size:11px}.xfdm-reference-empty{grid-column:1/-1;min-height:210px;display:grid;place-items:center;align-content:center;gap:8px;border:1px dashed #19d7a0;border-radius:6px;background:rgba(17,69,52,.3);color:#70efb9;cursor:pointer}.xfdm-reference-empty b{font-size:15px}.xfdm-reference-empty span{color:#67cba6;font-size:11px}.xfdm-assets.dragover::after{content:"释放鼠标即可添加";position:absolute;inset:7px;z-index:10;display:grid;place-items:center;border:2px dashed #20f1b1;border-radius:7px;background:rgba(8,48,39,.92);color:#7ff3c3;font-size:16px;font-weight:700;pointer-events:none}.xfdm-assets .xfdm-asset{position:relative;height:126px;min-width:0;display:grid;grid-template-columns:1fr;grid-template-rows:82px minmax(0,1fr);gap:0;margin:0;padding:0;border:1px solid #173744;border-radius:6px;background:#091b23;overflow:hidden}.xfdm-assets .xfdm-asset:hover,.xfdm-assets .xfdm-asset.selected{background:#0c252e}.xfdm-assets .xfdm-asset.selected{border-color:#00d8e1}.xfdm-assets .xfdm-asset img,.xfdm-assets .xfdm-asset video,.xfdm-assets .xfdm-audio-art{width:100%;height:82px;border-radius:5px 5px 0 0}.xfdm-assets .xfdm-asset>div:not(.xfdm-audio-art){min-width:0;padding:3px 5px}.xfdm-assets .xfdm-asset b{margin:0;font-size:11px}.xfdm-assets .xfdm-asset small{margin-top:2px;font-size:9px}.xfdm-assets .xfdm-asset>button{position:absolute;right:3px;top:3px;z-index:4;width:20px;height:20px;border-radius:50%;background:rgba(2,15,20,.72);font-size:16px;line-height:18px}
+.xfdm-asset-note{position:absolute;left:3px;right:27px;top:3px;z-index:3;box-sizing:border-box;max-width:none;overflow:hidden;border:1px solid #00dce6;border-radius:4px;padding:2px 5px;background:#06434be8;color:#77fff4;font-size:9px;font-style:normal;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
 .xfdm-ref-tag{width:max-content;max-width:100%;border-radius:3px;padding:1px 4px!important;font-weight:800}.xfdm-ref-color-1{background:#123c36;color:#63f0b5!important}.xfdm-ref-color-2{background:#173753;color:#70bfff!important}.xfdm-ref-color-3{background:#46331b;color:#ffc76e!important}.xfdm-ref-color-4{background:#43223f;color:#ff91e7!important}.xfdm-ref-color-5{background:#332754;color:#b9a0ff!important}.xfdm-ref-color-6{background:#493027;color:#ff9f7d!important}.xfdm-ref-color-7{background:#1d4148;color:#70e7ef!important}.xfdm-ref-color-8{background:#3d3c20;color:#dce878!important}.xfdm-ref-color-9{background:#47252d;color:#ff8fa8!important}
 .xfdm-prompt-editor{width:100%;height:100%;overflow:auto;border:1px solid #244550;border-radius:6px;background:linear-gradient(145deg,#0d2029,#0a1b23);color:#edf7f8;padding:13px 15px;font-size:16px;line-height:1.75;outline:none;white-space:pre-wrap;word-break:break-word}.xfdm-prompt-editor:focus{border-color:#08bdc6}.xfdm-prompt-editor:empty::before{content:attr(data-placeholder);display:block;color:#c7d1d4;white-space:pre-line;pointer-events:none}.xfdm-prompt-token{display:inline-flex;max-width:240px;height:36px;align-items:center;gap:7px;margin:1px 4px;padding:3px 8px 3px 3px;border:1px solid currentColor;border-radius:6px;vertical-align:middle;line-height:1;user-select:all}.xfdm-prompt-token img,.xfdm-prompt-token i{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;object-fit:cover;border-radius:4px;background:#0b222b;font-style:normal}.xfdm-prompt-token b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:inherit}
 .xfdm-library-top{display:block!important;padding:10px 12px!important}.xfdm-resolution-settings{height:100%;display:grid;grid-template-rows:repeat(3,1fr);gap:6px}.xfdm-resolution-settings label,.xfdm-resolution-settings>div{min-width:0;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:7px;color:#b8c9ce;font-size:12px}.xfdm-resolution-settings select,.xfdm-resolution-settings output{min-width:0;width:100%;height:34px;border:1px solid #214752;border-radius:5px;background:#0b2029;color:#e9f6f7;padding:0 9px;font-size:12px}.xfdm-resolution-settings output{display:flex;align-items:center;color:#52e9d6}.xfdm-resolution-settings select:focus{border-color:#00dce6;outline:none}
@@ -575,3 +575,101 @@
 .xfdm-function-tag-main [data-function-tag-list][hidden],
 .xfdm-dialog-header-actions label[hidden]{display:none!important}
 .xfdm-function-tag-main [data-mark-tab] .xfdm-sampler-pairing{margin-top:12px}
+/* Optional manga creation dialogs only; existing workbench geometry is unchanged. */
+.xfdm-overlay .xfdm-creation-shade{position:absolute;inset:0;z-index:21000;background:#0009;display:flex;align-items:center;justify-content:center}
+.xfdm-overlay .xfdm-creation-dialog{width:min(760px,94vw);max-height:86vh;overflow:auto;background:#0b1c25;border:1px solid #285461;border-radius:8px;color:#d9eef2}
+.xfdm-overlay .xfdm-creation-dialog header,.xfdm-overlay .xfdm-creation-dialog footer{display:flex;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid #23404b}
+.xfdm-overlay .xfdm-creation-dialog footer{justify-content:flex-end;border-top:1px solid #23404b;border-bottom:0}
+.xfdm-overlay .xfdm-creation-body{padding:16px}.xfdm-overlay .xfdm-creation-row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.xfdm-overlay .xfdm-creation-row input[type=number]{width:80px}.xfdm-overlay .xfdm-creation-row select{max-width:330px}.xfdm-overlay .xfdm-creation-row img{width:64px;height:52px;object-fit:contain}
+.xfdm-overlay [data-face-identities]{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.xfdm-overlay [data-face-identities] select{width:100%;min-width:0}
+
+/* Keyframe editor size only; the voice binding dialog keeps its existing size. */
+.xfdm-overlay .xfdm-creation-dialog.xfdm-keyframes-dialog{width:min(1200px,94vw);height:min(760px,86vh);display:flex;flex-direction:column;overflow:hidden}
+.xfdm-overlay .xfdm-keyframes-dialog>header,.xfdm-overlay .xfdm-keyframes-dialog>footer{flex-shrink:0}
+.xfdm-overlay .xfdm-keyframes-dialog>.xfdm-creation-body{flex:1;min-height:0;overflow:auto}
+.xfdm-overlay .xfdm-keyframes-dialog .xfdm-multiframe-row{display:grid;grid-template-columns:24px 86px 150px minmax(120px,1fr) auto;gap:12px;padding:14px;border:1px solid #28505c;border-radius:6px;background:#0b222c}
+.xfdm-overlay .xfdm-multiframe-time{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.xfdm-overlay .xfdm-multiframe-time small{width:100%;color:#75a7b6}
+.xfdm-overlay .xfdm-multiframe-row>img{width:100%;max-width:360px;height:130px;object-fit:contain;background:#06151c;border:1px solid #28505c;border-radius:4px;justify-self:center}
+.xfdm-overlay .xfdm-multiframe-actions{display:flex;gap:8px;flex-wrap:wrap}
+.xfdm-overlay .xfdm-creation-dialog .xfdm-multiframe-delete{border-color:#81454e;background:#381e28;color:#ffc1ca}
+.xfdm-overlay .xfdm-multiframe-empty{padding:30px;text-align:center;color:#75a7b6;border:1px dashed #28505c;border-radius:6px}
+@media(max-width:1000px){.xfdm-overlay .xfdm-keyframes-dialog .xfdm-multiframe-row{grid-template-columns:24px 86px minmax(120px,1fr)}.xfdm-overlay .xfdm-multiframe-row>img{grid-column:3;grid-row:1/4}.xfdm-overlay .xfdm-multiframe-time,.xfdm-overlay .xfdm-multiframe-row>.xfdm-multiframe-actions{grid-column:1/3}}
+/* Match the existing face repair controls, including dynamically added identities. */
+.xfdm-overlay .xfdm-repair-dialog [data-face-repair-panel] select,.xfdm-overlay .xfdm-repair-dialog [data-face-repair-panel] input[type=number]{height:38px;box-sizing:border-box;border:1px solid #28505c;border-radius:5px;outline:0;padding:0 10px;background:#0b2730;color:#fff;color-scheme:dark}
+.xfdm-overlay .xfdm-repair-dialog [data-face-repair-panel] select option{background:#0b2730;color:#fff}
+
+/* Render reference menus outside clipped thumbnail cards. */
+.xfdm-overlay>.xfdm-asset-menu{right:auto;width:148px;z-index:20000}
+/* Native controls in the keyframe and voice dialogs use the workbench palette. */
+.xfdm-overlay .xfdm-creation-dialog select,.xfdm-overlay .xfdm-creation-dialog input[type=number]{height:34px;box-sizing:border-box;border:1px solid #28505c;border-radius:5px;padding:0 10px;background:#0b2730;color:#d9eef2;color-scheme:dark}
+.xfdm-overlay .xfdm-creation-dialog select option{background:#0b2730;color:#d9eef2}
+.xfdm-overlay .xfdm-creation-dialog button{min-height:32px;box-sizing:border-box;border:1px solid #285461;border-radius:5px;padding:0 12px;background:#0c2933;color:#d9eef2;cursor:pointer}
+.xfdm-overlay .xfdm-creation-dialog button:hover{background:#153b46;border-color:#1ebfc8}
+.xfdm-overlay .xfdm-creation-dialog input[type=checkbox]{accent-color:#00dce6}
+
+/* Two rows of shot actions; keep the previous/next arrows beside them. */
+.xfdm-shot-head-row .xfdm-shot-action-grid{display:grid;grid-template-columns:repeat(6,36px);grid-template-rows:28px 28px;gap:4px;align-content:center}
+.xfdm-shot-head-row .xfdm-shot-actions .xfdm-shot-action-grid>button{width:100%;height:28px;font-size:12px;grid-column:span 2;white-space:nowrap}
+.xfdm-shot-head-row .xfdm-shot-actions .xfdm-shot-action-grid>button:nth-child(-n+2){grid-column:span 3}
+
+/* Timed multiframe guides aligned to their video segments. */
+.xfdm-reference-track{position:relative;min-height:0;border-top:1px solid #203943;background:#0b1922}
+.xfdm-reference-track>button{position:absolute;top:3px;height:calc(100% - 6px);display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;border:1px solid #455b86;border-radius:4px;padding:3px 8px;background:#23324b;color:#b5dce1;text-align:left;cursor:pointer}
+.xfdm-reference-track>button.active{border-color:#83a3ee;background:#2d4166}
+.xfdm-reference-track>em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;font-style:normal;color:#60889c}
+/* Thin timeline outlines; retain a wider transparent trim handle for dragging. */
+.xfdm-timeline,.xfdm-timeline>header,.xfdm-timeline-body,.xfdm-track-labels,.xfdm-track-labels>*,.xfdm-time-ruler,.xfdm-video-track,.xfdm-reference-track{border-width:1px!important}
+.xfdm-video-track>button,.xfdm-reference-track>button{border-width:1px!important;outline:0!important;box-shadow:none!important}
+.xfdm-video-track>button.active{border-color:#3ae0d0!important;background:#17585d}
+.xfdm-video-track>button>i{width:8px!important;background:transparent!important;cursor:ew-resize;touch-action:none}
+.xfdm-playhead{width:1px!important}
+
+/* Audio selection is a nested public-library picker, above the voice dialog. */
+.xfdm-overlay .xfdm-asset-backdrop.xfdm-audio-picker{z-index:22000}
+.xfdm-overlay .xfdm-asset-backdrop.xfdm-image-picker{z-index:22000}
+.xfdm-overlay .xfdm-image-picker [hidden]{display:none!important}
+.xfdm-overlay:has(.xfdm-image-picker:not([hidden])) .xfdm-text-dialog-backdrop{z-index:23000}
+.xfdm-overlay:has(.xfdm-image-picker:not([hidden])) .xfdm-error-notice{z-index:24000}
+.xfdm-overlay .xfdm-audio-picker [hidden]{display:none!important}
+.xfdm-overlay:has(.xfdm-audio-picker:not([hidden])) .xfdm-text-dialog-backdrop{z-index:23000}
+.xfdm-overlay:has(.xfdm-audio-picker:not([hidden])) .xfdm-error-notice{z-index:24000}
+.xfdm-library-item.is-audio{height:190px;grid-template-rows:112px 24px 32px;gap:4px;padding:6px;box-sizing:border-box}
+.xfdm-library-item.is-audio>.xfdm-library-file{height:100%!important;min-width:0;overflow:hidden}
+.xfdm-library-item.is-audio audio{display:block;width:100%;min-width:0;max-width:100%;color-scheme:dark}
+.xfdm-library-item.is-audio>b{margin:0;min-width:0;padding:2px 0;line-height:20px}
+.xfdm-library-item.is-audio .xfdm-library-item-foot{height:32px;min-width:0;grid-template-columns:minmax(0,1fr) 46px}
+.xfdm-library-item.is-audio .xfdm-library-item-foot>select,.xfdm-library-item.is-audio .xfdm-library-item-foot>button{height:32px;min-width:0;margin:0;padding:0 5px;white-space:nowrap;box-sizing:border-box}
+.xfdm-asset-voice-badge{position:absolute;left:3px;right:3px;top:61px;z-index:2;display:block;height:18px;line-height:16px;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #277d81;border-radius:3px;background:#08363fe8;color:#8cf4e9;font-size:10px;pointer-events:none}
+.xfdm-shot-voice-badge{display:inline-block;margin-left:5px;color:#79e5d7;font-size:10px;white-space:nowrap}
+
+.xfdm-reference-track>.xfdm-guide-segment{display:block;padding:0}
+.xfdm-guide-heading{position:absolute;top:2px;left:6px;right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:400;pointer-events:none}
+.xfdm-guide-marker{position:absolute;top:17px;bottom:0;width:1px;background:#49c5bd;pointer-events:none}
+.xfdm-guide-thumbnail{position:absolute;top:18px;bottom:2px;width:56px;display:flex;flex-direction:column;gap:1px;box-sizing:border-box;padding:2px;border:1px solid #52749c;border-radius:3px;background:#102a36;pointer-events:none}
+.xfdm-guide-thumbnail>img{flex:1;min-height:0;width:100%;object-fit:contain}
+.xfdm-guide-thumbnail>small{flex:none;line-height:12px;font-size:10px;text-align:center;white-space:nowrap;color:#c4eff1}
+.xfdm-guide-thumbnail>em,.xfdm-guide-empty{font-size:10px;font-style:normal;color:#91a9b6}
+.xfdm-guide-thumbnail.missing{border-color:#be6576}
+.xfdm-guide-empty{position:absolute;left:6px;top:50%;right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.xfdm-guide-preview-image{cursor:zoom-in;pointer-events:auto}
+.xfdm-overlay .xfdm-guide-hover{position:fixed;z-index:26000;width:min(520px,calc(100vw - 32px));height:min(400px,calc(100vh - 32px));box-sizing:border-box;object-fit:contain;background:#06151cf5;border:1px solid #34bfc7;border-radius:6px;box-shadow:0 8px 30px #0009;pointer-events:none}
+.xfdm-overlay .xfdm-guide-viewer{position:fixed;inset:16px;z-index:27000;display:flex;flex-direction:column;background:#06151c;border:1px solid #285461;border-radius:6px;box-shadow:0 0 0 20px #000a;color:#d9eef2}
+.xfdm-guide-viewer>header{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #285461}
+.xfdm-guide-viewer>header>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xfdm-guide-viewer>header>button{flex:none;min-width:32px;min-height:30px;border:1px solid #285461;border-radius:4px;background:#0c2933;color:#d9eef2;cursor:pointer}
+.xfdm-guide-viewer-image{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px}
+.xfdm-guide-viewer-image>img{max-width:100%;max-height:100%;object-fit:contain;flex:none}
+.xfdm-guide-viewer-image.original{display:block}
+.xfdm-guide-viewer-image.original>img{max-width:none;max-height:none}
+
+/* Standalone editor layout stays local when other workbenches load their styles. */
+.xfdm-overlay > .xfdm-app > .xfdm-main{display:grid!important;grid-template-columns:88px 280px minmax(0,1fr) minmax(420px,460px)!important;grid-template-rows:minmax(0,1fr) 230px!important;grid-template-areas:"navigation library director results" "timeline timeline timeline timeline"}
+.xfdm-main > .xfdm-workflow-nav{grid-area:navigation}
+.xfdm-main > .xfdm-library{grid-area:library}
+.xfdm-main > .xfdm-director{grid-area:director}
+.xfdm-main > .xfdm-right-column{grid-area:results}
+.xfdm-main > .xfdm-timeline{grid-area:timeline}
+@media(max-width:1450px){.xfdm-overlay > .xfdm-app > .xfdm-main{grid-template-columns:76px 250px minmax(0,1fr) 400px!important}}
+@media(max-height:800px){.xfdm-overlay > .xfdm-app > .xfdm-main{grid-template-rows:minmax(0,1fr) 220px!important}}

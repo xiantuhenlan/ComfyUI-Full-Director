@@ -13,7 +13,7 @@ from .engines.manga import video_continuity, video_postprocess, video_latent_cac
 from .engines.manga import h3_data_bridge, h3_latent_continuation, sigmas_relay, sampler_relay, universal_relay, group_switch
 from server import PromptServer
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 NODE_CLASS_MAPPINGS = {
     'XiantuFullDirector': XiantuFullDirector,
@@ -36,3 +36,11 @@ PromptServer.instance.add_on_prompt_handler(h3_data_bridge.route_bridge_after_co
 WEB_DIRECTORY = './web'
 
 __all__ = ['NODE_CLASS_MAPPINGS', 'NODE_DISPLAY_NAME_MAPPINGS', 'WEB_DIRECTORY']
+
+# Independent manga authoring helpers and persistent queue.
+from .engines.manga.director_face_refine import NODE_CLASS_MAPPINGS as _manga_face_nodes
+from .engines.manga.director_face_refine import NODE_DISPLAY_NAME_MAPPINGS as _manga_face_names
+NODE_CLASS_MAPPINGS.update(_manga_face_nodes)
+NODE_DISPLAY_NAME_MAPPINGS.update(_manga_face_names)
+from .engines.manga.director_queue import register_routes as _register_full_manga_queue
+_full_manga_queue = _register_full_manga_queue()

@@ -1,7 +1,7 @@
 import { api } from "../../scripts/api.js";
 
 const PROMPT_ROUTE = "/xiantu/full-director/manga/prompt";
-const PROGRESS_EVENT = "xiantu-video-prompt-progress";
+const PROGRESS_EVENT = "full-director-manga-prompt-progress";
 const OFFICIAL_SKILL = { id: "builtin-h3", name: "闲兔 MiniMax H3 官方技能", content: "" };
 const DEFAULT_SETTINGS = {
     model: "", mmproj: "", output_language: "zh", skill_id: OFFICIAL_SKILL.id,
