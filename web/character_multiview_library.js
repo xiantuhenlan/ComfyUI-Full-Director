@@ -1,6 +1,10 @@
 import {normalizeSettings,settingsViews} from './character_multiview_core.js';
 
 export const STORAGE_KEY='full-director-character-multiview.library.v1';
+// Local layout keys also work on browsers without the secure-context UUID API.
+export function newLayoutId() {
+    return globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "_" + Math.random().toString(36).slice(2);
+}
 export const HISTORY_TTL=24*60*60*1000;
 
 export function layoutSnapshot(value) {
@@ -36,7 +40,7 @@ export function createLibrary(storage,now=()=>Date.now()) {
     }
     function capture(settings){
         const snapshot=layoutSnapshot(settings);
-        return {id:crypto.randomUUID(),createdAt:now(),title:settingsViews(snapshot).filter(v=>snapshot.selected.includes(v.id)).map(v=>v.label).join(' / '),...snapshot};
+        return {id:newLayoutId(),createdAt:now(),title:settingsViews(snapshot).filter(v=>snapshot.selected.includes(v.id)).map(v=>v.label).join(' / '),...snapshot};
     }
     return {
         read,

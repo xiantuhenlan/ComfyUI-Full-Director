@@ -537,7 +537,9 @@ def _sync_finalized_name_to_history(old_name: str, new_name: str, subfolder: str
     def visit(value):
         if isinstance(value, dict):
             current_subfolder = str(value.get("subfolder") or "").replace("\\", "/").strip("/")
-            if str(value.get("filename") or "") == old_name and current_subfolder == normalized_subfolder:
+            if (value.get("type", "output") == "output"
+                    and str(value.get("filename") or "") == old_name
+                    and current_subfolder == normalized_subfolder):
                 value["filename"] = new_name
                 if str(value.get("name") or "") == old_name:
                     value["name"] = new_name
@@ -548,7 +550,9 @@ def _sync_finalized_name_to_history(old_name: str, new_name: str, subfolder: str
                 visit(child)
 
     with mutex:
-        visit(history)
+        for entry in history.values():
+            if isinstance(entry, dict):
+                visit(entry.get("outputs"))
 
 
 @PromptServer.instance.routes.post("/xiantu/full-director/h3-image/rename-output")
@@ -605,21 +609,29 @@ async def delete_image_outputs(request):
             if target.exists() and (not target.is_file() or target.is_symlink() or _is_reparse(target)):
                 raise ValueError("拒绝删除链接或非普通文件")
             targets[(subfolder, name)] = target
-        deleted = []
-        missing = []
+        deleted, missing, failed = [], [], []
+        completed = set()
         for (subfolder, name), target in targets.items():
-            if target.is_file():
+            result = {"name": name, "subfolder": subfolder, "type": "output"}
+            try:
                 target.unlink()
-                deleted.append({"name": name, "subfolder": subfolder, "type": "output"})
+            except FileNotFoundError:
+                missing.append(result)
+            except OSError as error:
+                failed.append({**result, "error": str(error)})
+                continue
             else:
-                missing.append({"name": name, "subfolder": subfolder, "type": "output"})
+                deleted.append(result)
+            completed.add((subfolder, name))
         queue = getattr(PromptServer.instance, "prompt_queue", None)
         history = getattr(queue, "history", None)
         mutex = getattr(queue, "mutex", None)
         if isinstance(history, dict) and mutex is not None:
-            keys = set(targets)
             def matches(value):
-                return isinstance(value, dict) and (str(value.get("subfolder") or "").replace("\\", "/").strip("/"), str(value.get("filename") or value.get("name") or "")) in keys
+                if not isinstance(value, dict) or value.get("type", "output") != "output":
+                    return False
+                folder = str(value.get("subfolder") or "").replace("\\", "/").strip("/")
+                return (folder, str(value.get("filename") or value.get("name") or "")) in completed
             def scrub(value):
                 if isinstance(value, dict):
                     for child in value.values():
@@ -629,8 +641,14 @@ async def delete_image_outputs(request):
                     for child in value:
                         scrub(child)
             with mutex:
-                scrub(history)
-        return web.json_response({"ok": True, "deleted": deleted, "missing": missing})
+                for entry in history.values():
+                    if isinstance(entry, dict):
+                        scrub(entry.get("outputs"))
+        response = {"ok": not failed, "deleted": deleted, "missing": missing, "failed": failed}
+        if failed:
+            response["error"] = "删除失败：" + "；".join(item["name"] + "（" + item["error"] + "）" for item in failed)
+            return web.json_response(response, status=207 if completed else 400)
+        return web.json_response(response)
     except (ValueError, OSError) as error:
         return _error(f"删除输出图片失败：{error}")
 

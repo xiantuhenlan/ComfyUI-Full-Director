@@ -43,7 +43,25 @@ export function formatH3MultiviewCanvas(result, references = [], modelProfile) {
     };
 }
 
-export function applyCharacterMultiviewPrompt(result, references, modelProfile) {
+// Preserve the meaning of user-authored mentions when a layout is inserted or moved.
+// whiteModelReferences keeps the original image objects and replaces just the layout.
+function remapPictureMentions(result, before, after) {
+    const block = result.settings?.appliedBlock;
+    if (result.generationMode !== "图生图" || !block || !result.prompt?.endsWith(block)) return result;
+    const prefix = result.prompt.slice(0, -block.length).replace(/<Picture (\d+)>/g, (token, number) => {
+        const item = before[Number(number) - 1];
+        if (!item) return token;
+        const index = item.xiantuMultiviewLayout
+            ? after.findIndex(ref => ref.xiantuMultiviewLayout)
+            : after.indexOf(item);
+        return index < 0 || index + 1 === Number(number) ? token : "<Picture " + (index + 1) + ">";
+    });
+    return { ...result, prompt: prefix + block };
+}
+
+export function applyCharacterMultiviewPrompt(result, references, modelProfile, previousReferences) {
+    const before = previousReferences ?? references.filter(record => !record.xiantuMultiviewLayout);
+    result = remapPictureMentions(result, before, references);
     const block = result.settings?.appliedBlock;
     const layoutIndex = result.generationMode === '图生图' ? references.findIndex(record => record.xiantuMultiviewLayout) : -1;
     if (modelProfile !== 'H3-IMAGE' || layoutIndex < 0 || !block || !result.prompt?.endsWith(block)) {
@@ -65,7 +83,8 @@ export function applyCharacterMultiviewPrompt(result, references, modelProfile) 
 }
 
 async function uploadWhiteModel(blob){
-    const form=new FormData();form.append('image',blob,`multiview_layout_${crypto.randomUUID()}.png`);form.append('type','input');form.append('subfolder','full_director_h3_image/multiview_layout');form.append('overwrite','false');
+    const id = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "_" + Math.random().toString(36).slice(2);
+    const form=new FormData();form.append('image',blob,`multiview_layout_${id}.png`);form.append('type','input');form.append('subfolder','full_director_h3_image/multiview_layout');form.append('overwrite','false');
     const response=await api.fetchApi('/upload/image',{method:'POST',body:form});
     const record=await response.json();if(!response.ok||!record.name)throw new Error(record.error||'白模布局图保存失败');
     return {name:record.name,subfolder:record.subfolder||'',type:record.type||'input'};
@@ -129,7 +148,15 @@ export function mountCharacterMultiviewButton(root,state,getImage,save,refresh,n
                     result.resolution?.width || width, result.resolution?.height || height, result.generationMode,
                 ),
             } : result;
-            const applied=applyCharacterMultiviewPrompt(application,references,state.modelProfile);
+            // Resolve the target mode's saved layout index before changing the live draft.
+            const previous = otherMode ? { ...image, promptDrafts: { ...image.promptDrafts } } : null;
+            let previousReferences = image.referenceImages || [];
+            if (otherMode) {
+                previous.referenceImages = [...previousReferences];
+                switchImageGenerationMode(previous, result.generationMode);
+                previousReferences = previous.referenceImages;
+            }
+            const applied=applyCharacterMultiviewPrompt(application,references,state.modelProfile,previousReferences);
             if (otherMode) switchImageGenerationMode(image, result.generationMode);
             image.prompt=String(applied.prompt);image.characterMultiview=structuredClone(applied.settings);
             image.referenceImages=references;
